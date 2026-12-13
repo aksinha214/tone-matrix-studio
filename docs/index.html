@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Tone Matrix Studio - An interactive music creation and sound synthesis laboratory.">
+
+    <title>Tone Matrix Studio | Music Creation Lab</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">♫</div>
+                <div>
+                    <h1>TONE MATRIX</h1>
+                    <p>STUDIO</p>
+                </div>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="main-navigation">
+
+                <button class="nav-item active"
+                        data-panel="sequencer">
+                    <span>▦</span> Tone Matrix
+                </button>
+
+                <button class="nav-item"
+                        data-panel="keyboard">
+                    <span>♬</span> Virtual Keyboard
+                </button>
+
+                <button class="nav-item"
+                        data-panel="waveform">
+                    <span>〰</span> Waveform Laboratory
+                </button>
+
+                <button class="nav-item"
+                        data-panel="bouncing">
+                    <span>◉</span> Bouncing Balls
+                </button>
+
+            </nav>
+
+            <div class="sidebar-label">MY MUSIC</div>
+
+            <button class="nav-item"
+                    data-panel="library">
+                <span>▤</span> Music Library
+            </button>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                <span>Audio Studio Ready</span>
+                <p>Version 1.0 · Web Edition</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="eyebrow">INTERACTIVE MUSIC ENVIRONMENT</p>
+                    <h2 id="page-title">Tone Matrix Sequencer</h2>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="online-indicator">
+                        ● ONLINE STUDIO
+                    </span>
+
+                    <button id="master-mute"
+                            class="icon-button"
+                            title="Mute audio">
+                        ♫
+                    </button>
+                </div>
+
+            </header>
+
+
+            <!-- TONE MATRIX PANEL -->
+            <section class="workspace-panel active"
+                     id="sequencer">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MUSIC COMPOSITION</p>
+                        <h3>Create Your Sound</h3>
+                        <p class="section-description">
+                            Build musical patterns by activating cells
+                            on the sequencer grid.
+                        </p>
+                    </div>
+
+                    <div class="panel-tag">16 × 16 SEQUENCER</div>
+                </div>
+
+
+                <div class="studio-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Pattern Editor</h3>
+                            <p>Click or drag across the grid to compose.</p>
+                        </div>
+
+                        <button id="clear-grid"
+                                class="secondary-button">
+                            Clear Pattern
+                        </button>
+                    </div>
+
+
+                    <div class="matrix-container">
+                        <div id="tone-matrix"
+                             class="tone-matrix"
+                             aria-label="16 by 16 music sequencer">
+                        </div>
+                    </div>
+
+
+                    <div class="transport-controls">
+
+                        <button id="play-sequence"
+                                class="primary-button">
+                            ▶ Play
+                        </button>
+
+                        <button id="pause-sequence"
+                                class="secondary-button">
+                            Ⅱ Pause
+                        </button>
+
+                        <button id="stop-sequence"
+                                class="secondary-button">
+                            ■ Stop
+                        </button>
+
+                        <div class="playback-status"
+                             id="playback-status">
+                            Stopped
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="control-grid">
+
+                    <div class="studio-card control-card">
+                        <label for="tempo">
+                            Tempo
+                            <strong id="tempo-value">120 BPM</strong>
+                        </label>
+
+                        <input type="range"
+                               id="tempo"
+                               min="40"
+                               max="240"
+                               value="120">
+                    </div>
+
+
+                    <div class="studio-card control-card">
+                        <label for="matrix-volume">
+                            Master Volume
+                            <strong id="matrix-volume-value">60%</strong>
+                        </label>
+
+                        <input type="range"
+                               id="matrix-volume"
+                               min="0"
+                               max="100"
+                               value="60">
+                    </div>
+
+
+                    <div class="studio-card control-card">
+                        <label for="transpose">
+                            Semitone Transpose
+                            <strong id="transpose-value">0</strong>
+                        </label>
+
+                        <input type="range"
+                               id="transpose"
+                               min="-12"
+                               max="12"
+                               value="0">
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- VIRTUAL KEYBOARD PANEL -->
+            <section class="workspace-panel"
+                     id="keyboard">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MUSICAL PERFORMANCE</p>
+                        <h3>Virtual Keyboard</h3>
+                        <p class="section-description">
+                            Play notes using your computer keyboard
+                            or click the piano keys.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="studio-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Digital Piano</h3>
+                            <p>Interactive musical keyboard</p>
+                        </div>
+                        <span id="current-note">No note playing</span>
+                    </div>
+
+                    <div id="piano-keyboard"
+                         class="piano-keyboard">
+                    </div>
+
+                    <div class="control-grid">
+
+                        <div class="control-card">
+                            <label for="keyboard-volume">
+                                Volume
+                                <strong id="keyboard-volume-value">70%</strong>
+                            </label>
+
+                            <input type="range"
+                                   id="keyboard-volume"
+                                   min="0"
+                                   max="100"
+                                   value="70">
+                        </div>
+
+                        <div class="control-card">
+                            <label for="keyboard-octave">
+                                Octave
+                                <strong id="keyboard-octave-value">4</strong>
+                            </label>
+
+                            <input type="range"
+                                   id="keyboard-octave"
+                                   min="2"
+                                   max="6"
+                                   value="4">
+                        </div>
+
+                    </div>
+
+                    <p class="keyboard-help">
+                        Computer keyboard:
+                        A S D F G H J K L for white keys.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- WAVEFORM LABORATORY -->
+            <section class="workspace-panel"
+                     id="waveform">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">SOUND SYNTHESIS</p>
+                        <h3>Waveform Laboratory</h3>
+                        <p class="section-description">
+                            Explore how different waveforms produce
+                            different musical characteristics.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="studio-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Oscillator Visualizer</h3>
+                            <p>Live audio waveform visualization</p>
+                        </div>
+                        <span id="wave-status">Stopped</span>
+                    </div>
+
+
+                    <canvas id="waveform-canvas"
+                            width="1000"
+                            height="300">
+                    </canvas>
+
+
+                    <h4>Waveform Shape</h4>
+
+                    <div class="waveform-selector">
+
+                        <label>
+                            <input type="radio"
+                                   name="waveform"
+                                   value="sine"
+                                   checked>
+                            Sine
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                                   name="waveform"
+                                   value="square">
+                            Square
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                                   name="waveform"
+                                   value="triangle">
+                            Triangle
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                                   name="waveform"
+                                   value="sawtooth">
+                            Sawtooth
+                        </label>
+
+                    </div>
+
+
+                    <div class="control-grid">
+
+                        <div class="control-card">
+                            <label for="frequency">
+                                Frequency
+                                <strong id="frequency-value">440 Hz</strong>
+                            </label>
+
+                            <input type="range"
+                                   id="frequency"
+                                   min="50"
+                                   max="2000"
+                                   value="440">
+                        </div>
+
+
+                        <div class="control-card">
+                            <label for="amplitude">
+                                Amplitude
+                                <strong id="amplitude-value">50%</strong>
+                            </label>
+
+                            <input type="range"
+                                   id="amplitude"
+                                   min="0"
+                                   max="100"
+                                   value="50">
+                        </div>
+
+                    </div>
+
+
+                    <div class="transport-controls">
+
+                        <button id="wave-play"
+                                class="primary-button">
+                            ▶ Play
+                        </button>
+
+                        <button id="wave-stop"
+                                class="secondary-button">
+                            ■ Stop
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- BOUNCING BALLS PANEL -->
+            <section class="workspace-panel"
+                     id="bouncing">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PHYSICS AND AUDIO</p>
+                        <h3>Bouncing Balls Simulation</h3>
+                        <p class="section-description">
+                            Explore motion and generate sounds
+                            from ball collisions.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="studio-card">
+
+                    <canvas id="ball-canvas"
+                            width="1000"
+                            height="500">
+                    </canvas>
+
+                    <div class="transport-controls">
+
+                        <button id="balls-start"
+                                class="primary-button">
+                            ▶ Start
+                        </button>
+
+                        <button id="balls-pause"
+                                class="secondary-button">
+                            Ⅱ Pause
+                        </button>
+
+                        <button id="balls-stop"
+                                class="secondary-button">
+                            ■ Stop
+                        </button>
+
+                        <button id="balls-reset"
+                                class="secondary-button">
+                            ↻ Reset
+                        </button>
+
+                    </div>
+
+
+                    <div class="control-grid">
+
+                        <div class="control-card">
+                            <label for="ball-volume">
+                                Collision Volume
+                                <strong id="ball-volume-value">50%</strong>
+                            </label>
+
+                            <input type="range"
+                                   id="ball-volume"
+                                   min="0"
+                                   max="100"
+                                   value="50">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MUSIC LIBRARY PANEL -->
+            <section class="workspace-panel"
+                     id="library">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR COMPOSITIONS</p>
+                        <h3>Music Library</h3>
+                        <p class="section-description">
+                            Save, load, import and export your
+                            musical patterns.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="studio-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>My Music</h3>
+                            <p>Your locally saved compositions</p>
+                        </div>
+                    </div>
+
+                    <div class="library-controls">
+
+                        <input type="text"
+                               id="composition-name"
+                               placeholder="Enter composition name">
+
+                        <button id="save-composition"
+                                class="primary-button">
+                            Save Pattern
+                        </button>
+
+                        <button id="export-composition"
+                                class="secondary-button">
+                            Export JSON
+                        </button>
+
+                        <label class="secondary-button import-button">
+                            Import JSON
+                            <input type="file"
+                                   id="import-composition"
+                                   accept=".json,application/json"
+                                   hidden>
+                        </label>
+
+                    </div>
+
+                    <div id="music-library-list">
+                        No compositions saved yet.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer class="app-footer">
+                <span>TONE MATRIX STUDIO</span>
+                <span>Interactive Music Creation Environment</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="audio.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
